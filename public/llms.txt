@@ -1,0 +1,7 @@
+## Pages
+- [- Our Store](/productdetail): No description available
+- [Layby Plans - TechHub Harare](/layby): Manage your layby payment plans and track your progress.
+- [Payment Successful - Smartgadgets Zw](/success): Your payment was successful. Thank you for your order!
+- [Shopping Cart - TechHub Harare](/cart): Review your selected items and proceed to checkout.
+- [Store - Smartgadgets Zw | Online Store](/products): Shop the latest gadgets from our online store. Discover amazing deals on smartphones, tablets, and accessories.
+- [Wishlist - TechHub Harare](/wishlist): View and manage your saved products.
