@@ -1,0 +1,30 @@
+package com.horizon.ecommerce.DTO;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import com.horizon.ecommerce.models.product;
+
+public class brandDTO {
+    private Long id;
+    private String name;
+
+    public brandDTO(Long id, String name ){
+        this.id = id;
+        this.name = name;
+    
+    }
+
+    public Long getId(){
+        return id;
+    }
+    public void setId(Long id){
+        this.id = id;
+    }
+    public String getName(){
+        return name;
+    }
+    public void setName(String name){
+        this.name = name;
+    }
+}
