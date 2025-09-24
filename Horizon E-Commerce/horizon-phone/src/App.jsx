@@ -20,6 +20,8 @@ import AdminContent from '@/pages/admin/AdminContent.jsx';
 import useAdminStore from '@/hooks/useAdmin.js';
 import ShoppingCart from '@/components/ShoppingCart.jsx';
 import SuccessPage from '@/pages/SuccessPage.jsx';
+import AdminProducts from '@/pages/admin/AdminProducts.jsx';
+import AdminProductForm from '@/pages/admin/AdminProductForm.jsx';
 
 const PrivateRoute = ({ children }) => {
   const { isAuthenticated } = useAdminStore();
@@ -43,6 +45,9 @@ function App() {
                 <Route path="/dashboard" element={<PrivateRoute><AdminDashboard /></PrivateRoute>} />
                 <Route path="/settings" element={<PrivateRoute><AdminSettings /></PrivateRoute>} />
                 <Route path="/content" element={<PrivateRoute><AdminContent /></PrivateRoute>} />
+                <Route path="/products" element={<PrivateRoute><AdminProducts /></PrivateRoute>} />
+                <Route path="/products/new" element={<AdminProductForm />} />
+                <Route path="/products/edit/:id" element={<AdminProductForm />} />
               </Routes>
             </main>
           } />
@@ -82,3 +87,4 @@ const FrontendLayout = () => {
 }
 
 export default App;
+

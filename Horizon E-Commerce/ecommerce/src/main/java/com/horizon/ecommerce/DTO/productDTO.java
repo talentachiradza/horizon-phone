@@ -22,6 +22,9 @@ public class productDTO {
     private categoryDTO category;
     private List<productPictureDTO> pictures;
 
+    public productDTO() {
+    }
+    
     public productDTO(product product) {
         this.id = product.getId();
         this.name = product.getName();

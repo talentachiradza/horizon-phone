@@ -16,26 +16,7 @@ const ContactPage = () => {
     subject: '',
     message: ''
   });
-  const { toast } = useToast();
-  const { contactEmail, mapCoordinates } = useAdminStore();
-  const [lat, lng] = mapCoordinates.split(',').map(c => c.trim());
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(`New contact form submission for: ${contactEmail}`);
-    console.log('Form data:', formData);
-    toast({
-      title: "Message sent! 📧",
-      description: "Thank you for contacting us. We'll get back to you within 24 hours."
-    });
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
-    });
-  };
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -43,8 +24,50 @@ const ContactPage = () => {
       [e.target.name]: e.target.value
     });
   };
-  
-  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${parseFloat(lng)-0.01}%2C${parseFloat(lat)-0.01}%2C${parseFloat(lng)+0.01}%2C${parseFloat(lat)+0.01}&layer=mapnik&marker=${lat}%2C${lng}`;
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const response = await fetch('http://127.0.0.1:8080/api/v1/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Message sent! 📧",
+          description: "Thank you for contacting us. We'll get back to you within 24 hours."
+        });
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          subject: '',
+          message: ''
+        });
+      } else {
+        toast.error("Failed to send your message. Please try again.");
+      }
+    } catch (error) {
+      console.error('Error sending contact form:', error);
+      toast.error("An unexpected error occurred. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+  const { toast } = useToast();
+  const { contactEmail, mapCoordinates } = useAdminStore();
+  const [lat, lng] = mapCoordinates.split(',').map(c => c.trim());
+
+
+
+
+  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${parseFloat(lng) - 0.01}%2C${parseFloat(lat) - 0.01}%2C${parseFloat(lng) + 0.01}%2C${parseFloat(lat) + 0.01}&layer=mapnik&marker=${lat}%2C${lng}`;
 
   return (
     <div className="min-h-screen bg-gray-50">

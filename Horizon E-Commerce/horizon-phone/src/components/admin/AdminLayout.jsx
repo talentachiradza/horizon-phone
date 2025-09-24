@@ -17,6 +17,7 @@ const AdminLayout = ({ children }) => {
   const navItems = [
     { name: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Content', href: '/admin/content', icon: FileText },
+    { name: 'Products', href: '/admin/products', icon: Settings },
     { name: 'Settings', href: '/admin/settings', icon: Settings },
   ];
 

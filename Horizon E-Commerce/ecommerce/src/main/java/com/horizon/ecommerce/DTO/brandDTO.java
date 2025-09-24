@@ -9,6 +9,9 @@ public class brandDTO {
     private Long id;
     private String name;
 
+    
+    public brandDTO() {}
+
     public brandDTO(Long id, String name ){
         this.id = id;
         this.name = name;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react'; // Import useState
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Smartphone, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
@@ -10,14 +10,47 @@ import useAdminStore from '@/hooks/useAdmin.js';
 const Footer = () => {
   const { toast } = useToast();
   const { subscriptionEmail, contactEmail, mapCoordinates, socialLinks } = useAdminStore();
+  
+  const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleNewsletterSubmit = (e) => {
+  const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
-    console.log(`New subscription for: ${subscriptionEmail}`);
-    toast({
-      title: "🎉 Thanks for subscribing!",
-      description: "You'll receive our latest updates and exclusive offers soon! 📧"
-    });
+    setLoading(true);
+
+    try {
+      const response = await fetch('http://127.0.0.1:8080/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(email), 
+      });
+
+      if (response.ok) {
+        toast({
+          title: "🎉 Thanks for subscribing!",
+          description: "You'll receive our latest updates and exclusive offers soon! 📧"
+        });
+        setEmail(''); 
+      } else {
+        const errorText = await response.text();
+        toast({
+          title: "Uh oh! Something went wrong.",
+          description: errorText || "Failed to subscribe. Please try again.",
+          variant: "destructive"
+        });
+      }
+    } catch (error) {
+      console.error('Subscription error:', error);
+      toast({
+        title: "Subscription failed!",
+        description: "An unexpected error occurred. Please try again later.",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
   };
   
   const socialMediaPlatforms = [
@@ -46,10 +79,12 @@ const Footer = () => {
                 type="email"
                 placeholder="Enter your email"
                 className="flex-1 bg-white/10 border-white/20 text-white placeholder:text-white/70"
+                value={email} 
+                onChange={(e) => setEmail(e.target.value)} 
                 required
               />
-              <Button type="submit" variant="secondary" className="bg-white text-blue-600 hover:bg-gray-100">
-                Subscribe
+              <Button type="submit" variant="secondary" className="bg-white text-blue-600 hover:bg-gray-100" disabled={loading}>
+                {loading ? 'Subscribing...' : 'Subscribe'}
               </Button>
             </form>
           </motion.div>
@@ -73,7 +108,7 @@ const Footer = () => {
               with exceptional service and competitive prices.
             </p>
             <div className="flex space-x-4">
-               {socialMediaPlatforms.map((social) => (
+                {socialMediaPlatforms.map((social) => (
                 socialLinks[social.key] && (
                   <a
                     key={social.key}

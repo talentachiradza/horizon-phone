@@ -15,7 +15,6 @@ const AdminContent = () => {
             description: "This content editing feature is not yet implemented. You can request it in your next prompt! 🚀",
         });
     };
-
     return (
         <AdminLayout>
             <div className="grid gap-6">

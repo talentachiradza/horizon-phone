@@ -1,20 +1,29 @@
 package com.horizon.ecommerce.DTO;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
-import com.horizon.ecommerce.models.product;
+import com.horizon.ecommerce.DTO.productDTO;
 
 public class categoryDTO {
      private Long id;
     private String name;
+    private List<productDTO> products;
+
+    
+    public categoryDTO() {
+    }
     
     
-    public categoryDTO(Long id, String name ){
+    public categoryDTO(Long id, String name) {
         this.id = id;
         this.name = name;
     }
 
+    public List<productDTO> getProducts() { return products; }
+    public void setProducts(List<productDTO> products) { this.products = products; 
+    }
     public Long getId(){
         return id;
     }

@@ -90,7 +90,7 @@ public class product {
         return pictures;
     }
 
-    public void setPicture(List<ProductPicture> pictures){
+    public void setPictures(List<ProductPicture> pictures){
         this.pictures = pictures;
     }
     public Boolean getIsFeatured() {
